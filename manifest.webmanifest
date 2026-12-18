@@ -1,0 +1,29 @@
+{
+  "name": "@Shorif — 1,000 Arabic Words for Kids",
+  "short_name": "@Shorif Arabic",
+  "description": "1,000 Arabic & English vocabulary words for kids with studio male audio and 3 interactive kids quiz games.",
+  "start_url": "/?source=pwa",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFDF5",
+  "theme_color": "#0284C7",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

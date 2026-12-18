@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>@Shorif — 1,000 Arabic Words for Kids</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0284C7">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="@Shorif Arabic">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600;700&family=Inter:wght@500;700;800;900&family=Noto+Sans+Arabic:wght@700;800;900&display=swap" rel="stylesheet">
@@ -747,6 +754,369 @@
   }
   @keyframes pwSpin { to { transform: rotate(360deg); } }
 
+
+  /* === PWA FLOATING BOTTOM POPUP & PERMANENT STARS CARD === */
+  .pwa-bottom-popup {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 84px;
+    width: calc(100% - 24px);
+    max-width: 440px;
+    z-index: 950;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+    border-radius: 22px;
+    padding: 13px 14px 13px 16px;
+    box-shadow: 0 14px 34px rgba(2, 132, 199, 0.38);
+    border: 2px solid rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    animation: pwaSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .pwa-bottom-popup.hidden { display: none !important; }
+  @keyframes pwaSlideUp {
+    from { opacity: 0; transform: translate(-50%, 28px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+  }
+  .pwa-popup-close {
+    position: absolute;
+    top: -9px;
+    right: -8px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid #FFFFFF;
+    background: #0F172A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.35);
+  }
+  .stars-install-card {
+    margin-top: 16px;
+    background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+    color: #FFFFFF;
+    border-radius: 20px;
+    padding: 14px 15px;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.25);
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+  }
+  .install-banner-cta {
+    background: #FACC15;
+    color: #0F172A;
+    border: none;
+    border-radius: 999px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 900;
+    white-space: nowrap;
+    box-shadow: 0 4px 0 #CA8A04;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  /* === EPISODE 3-MODE QUIZ PICKER MODAL === */
+  .ep-quiz-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.62);
+    backdrop-filter: blur(4px);
+    z-index: 1200;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 12px;
+  }
+  .ep-quiz-modal-sheet {
+    width: 100%;
+    max-width: 440px;
+    background: #FFFFFF;
+    border-radius: 26px;
+    padding: 18px 16px 16px;
+    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.35);
+    animation: epModalUp 0.25s ease-out;
+  }
+  @keyframes epModalUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* === 3-MODE KIDS QUIZ SELECTOR === */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+    margin: 8px 0 16px;
+  }
+  .mode-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: #F8FAFC;
+    border: 2.5px solid #E2E8F0;
+    text-align: left;
+    cursor: pointer;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+  }
+  .mode-card.selected {
+    background: #FFF7ED;
+    border-color: #EA580C;
+    box-shadow: 0 8px 20px rgba(234, 88, 12, 0.14);
+  }
+  .mode-ico {
+    width: 46px;
+    height: 46px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    flex-shrink: 0;
+    box-shadow: 0 4px 10px rgba(15, 23, 42, 0.08);
+  }
+  .mode-title { font-size: 14px; font-weight: 900; color: #0F172A; }
+  .mode-sub { font-size: 11.5px; font-weight: 600; color: #64748B; margin-top: 2px; line-height: 1.35; }
+  .mode-badge {
+    display: inline-block;
+    background: #10B981;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+
+  /* === MODE 1: LISTEN & PICK PICTURE === */
+  .listen-stage {
+    background: linear-gradient(145deg, #E0F2FE 0%, #F0F9FF 100%);
+    border: 3px solid #7DD3FC;
+    border-radius: 24px;
+    padding: 18px 14px;
+    text-align: center;
+    margin: 12px 0 14px;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+  .listen-stage:active { transform: scale(0.98); }
+  .listen-spk-btn {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 4px solid #FFFFFF;
+    background: linear-gradient(135deg, #0284C7, #0369A1);
+    color: #FFFFFF;
+    font-size: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 24px rgba(2, 132, 199, 0.35);
+    animation: pulseSpk 1.7s infinite;
+  }
+  @keyframes pulseSpk {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+  }
+  .pic-choices-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .pic-choice-btn {
+    background: #FFFFFF;
+    border: 3px solid #E2E8F0;
+    border-radius: 22px;
+    padding: 14px 10px;
+    min-height: 128px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+  .pic-choice-btn:active { transform: scale(0.95); }
+  .pic-choice-btn img { max-width: 96px; max-height: 82px; object-fit: contain; pointer-events: none; }
+  .pic-choice-btn .pic-emo { font-size: 58px; line-height: 1.05; pointer-events: none; }
+  .pic-choice-btn.correct { background: #DCFCE7; border-color: #16A34A; box-shadow: 0 0 0 4px rgba(22,163,74,0.22); }
+  .pic-choice-btn.wrong { background: #FEE2E2; border-color: #EF4444; animation: shakeX 0.35s; }
+
+  /* === MODE 2: DRAG & MATCH WATERMARK (জলছাপ ম্যাচিং) === */
+  .match-board {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 10px;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .match-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .match-col-hdr {
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #475569;
+    background: #F1F5F9;
+    border-radius: 999px;
+    padding: 5px 8px;
+  }
+  .shadow-slot {
+    position: relative;
+    background: #F8FAFC;
+    border: 2.5px dashed #94A3B8;
+    border-radius: 20px;
+    padding: 8px 6px;
+    min-height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    cursor: pointer;
+  }
+  .shadow-slot.hover-target {
+    border-color: #0284C7;
+    background: #E0F2FE;
+    transform: scale(1.04);
+  }
+  .shadow-slot.matched {
+    border-style: solid;
+    border-color: #16A34A;
+    background: linear-gradient(160deg, #DCFCE7 0%, #FFFFFF 100%);
+    box-shadow: 0 8px 18px rgba(22, 163, 74, 0.16);
+  }
+  .shadow-slot.wrong-flash {
+    border-color: #EF4444;
+    background: #FEE2E2;
+    animation: shakeX 0.35s;
+  }
+  .watermark-art {
+    filter: grayscale(1) opacity(0.28) contrast(1.1);
+    transition: filter 0.25s ease, transform 0.25s ease;
+    pointer-events: none;
+  }
+  .shadow-slot.matched .watermark-art {
+    filter: none;
+    transform: scale(1.06);
+  }
+  .watermark-art img { max-width: 72px; max-height: 54px; object-fit: contain; display: block; }
+  .watermark-art .wm-emo { font-size: 40px; line-height: 1.05; }
+  .wm-labels {
+    margin-top: 3px;
+    line-height: 1.15;
+    pointer-events: none;
+  }
+  .wm-ar { font-family: 'Noto Sans Arabic', sans-serif; direction: rtl; font-size: 18px; font-weight: 800; color: #334155; }
+  .wm-en { font-size: 11px; font-weight: 800; color: #64748B; }
+  .shadow-slot.matched .wm-ar { color: #15803D; }
+  .shadow-slot.matched .wm-en { color: #166534; }
+  .slot-check {
+    position: absolute;
+    top: 5px;
+    right: 6px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #16A34A;
+    color: #FFFFFF;
+    font-size: 13px;
+    font-weight: 900;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .slot-spk {
+    position: absolute;
+    top: 5px;
+    left: 6px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(2, 132, 199, 0.12);
+    color: #0284C7;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .drag-card {
+    background: linear-gradient(160deg, #FFFFFF 0%, #FFF7ED 100%);
+    border: 3px solid #FDBA74;
+    border-radius: 20px;
+    padding: 10px 6px;
+    min-height: 114px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    cursor: grab;
+    box-shadow: 0 8px 18px rgba(234, 88, 12, 0.14);
+    touch-action: none;
+    transition: transform 0.15s ease, opacity 0.2s ease, border-color 0.15s ease;
+  }
+  .drag-card.selected-pick {
+    border-color: #0284C7;
+    box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.28);
+    transform: scale(1.04);
+  }
+  .drag-card.used {
+    opacity: 0.22;
+    pointer-events: none;
+    filter: grayscale(0.8);
+    transform: scale(0.92);
+  }
+  .drag-card img { max-width: 84px; max-height: 68px; object-fit: contain; pointer-events: none; }
+  .drag-card .dc-emo { font-size: 50px; line-height: 1.05; pointer-events: none; }
+  .drag-hint { font-size: 10px; font-weight: 800; color: #EA580C; pointer-events: none; }
+  .drag-ghost {
+    position: fixed;
+    z-index: 9999;
+    pointer-events: none;
+    width: 116px;
+    height: 104px;
+    border-radius: 22px;
+    background: #FFFFFF;
+    border: 3px solid #EA580C;
+    box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transform: translate(-50%, -50%) scale(1.1);
+  }
+  .drag-ghost img { max-width: 86px; max-height: 76px; object-fit: contain; }
+  .drag-ghost .dc-emo { font-size: 54px; line-height: 1; }
+  @keyframes shakeX {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+
 </style>
 </head>
 <body>
@@ -927,7 +1297,7 @@ Object.assign(EPISODES, {"6": {"id": 6, "level": 1, "en": "Bright Colors", "ar":
 
 const STORAGE_KEY = "shorif_arabic_1000_v1";
 const PAY_NUMBER = "01631382361";
-const PAY_AMOUNT = 20;
+const PAY_AMOUNT = 99;
 // Paste your Google Apps Script Web App URL here to auto-log every payment to Google Sheets:
 const SHEET_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycby1ZrzKKCEnE7ib6boaqbk6dHTJw6kxyOrlER44cVhyvgfcGcEePOnaHZHIRqA7-aCo/exec";
 
@@ -965,7 +1335,7 @@ const state = {
   unlockMethod: "",
   ep1PromptShown: false,
   // Quiz config & runtime
-  quizCfg: { levelFilter: "1", count: 8, seconds: 8, episodeId: 1 },
+  quizCfg: { levelFilter: "1", count: 8, seconds: 10, episodeId: 1, mode: "listen_pic" },
   quizRun: null,
 };
 
@@ -995,7 +1365,7 @@ function loadState() {
       saveState();
     }
     if (state.unlocked) {
-      state.quizCfg = { levelFilter: "all", count: 50, seconds: 8, episodeId: null };
+      state.quizCfg = { levelFilter: "all", count: 50, seconds: 10, episodeId: null, mode: "listen_pic" };
     }
   } catch (e) {}
 }
@@ -1011,9 +1381,144 @@ function saveState() {
       unlockMethod: state.unlockMethod,
       ep1PromptShown: state.ep1PromptShown,
     }));
+    if (state.unlocked && state.unlockCode) {
+      setUnlockCookie(state.unlockCode);
+      saveUnlockToIDB({
+        unlocked: true,
+        unlockCode: state.unlockCode,
+        unlockTrx: state.unlockTrx,
+        unlockMethod: state.unlockMethod,
+      });
+    }
   } catch (e) {}
 }
+
+// === 4-LAYER PERSISTENT UNLOCK VAULT (localStorage + 10-yr Cookie + IndexedDB + Persistent Storage) ===
+function setUnlockCookie(codeVal) {
+  try {
+    if (!codeVal) return;
+    document.cookie = "shorif_unlock_code=" + encodeURIComponent(codeVal) + "; max-age=315360000; path=/; SameSite=Lax";
+  } catch (e) {}
+}
+function getUnlockCookie() {
+  try {
+    const m = document.cookie.match(/(?:^|; )shorif_unlock_code=([^;]+)/);
+    return m ? decodeURIComponent(m[1]).trim().toUpperCase() : "";
+  } catch (e) { return ""; }
+}
+function saveUnlockToIDB(payload) {
+  try {
+    if (!window.indexedDB) return;
+    const req = indexedDB.open("shorif_vault_db", 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("vault")) db.createObjectStore("vault");
+    };
+    req.onsuccess = () => {
+      try {
+        const tx = req.result.transaction("vault", "readwrite");
+        tx.objectStore("vault").put(payload, "unlock");
+      } catch (e) {}
+    };
+  } catch (e) {}
+}
+function restoreUnlockFromIDB() {
+  try {
+    if (!window.indexedDB || state.unlocked) return;
+    const req = indexedDB.open("shorif_vault_db", 1);
+    req.onupgradeneeded = () => {
+      const db = req.result;
+      if (!db.objectStoreNames.contains("vault")) db.createObjectStore("vault");
+    };
+    req.onsuccess = () => {
+      try {
+        const tx = req.result.transaction("vault", "readonly");
+        const g = tx.objectStore("vault").get("unlock");
+        g.onsuccess = () => {
+          const v = g.result;
+          if (v && v.unlocked && v.unlockCode && isValidUnlockCode(v.unlockCode) && !state.unlocked) {
+            state.unlocked = true;
+            state.unlockCode = v.unlockCode;
+            state.unlockTrx = v.unlockTrx || "";
+            state.unlockMethod = v.unlockMethod || "";
+            saveState();
+            if (typeof render === "function") render();
+          }
+        };
+      } catch (e) {}
+    };
+  } catch (e) {}
+}
+if (navigator.storage && navigator.storage.persist) {
+  navigator.storage.persist().catch(() => {});
+}
+
+// === PWA INSTALL PROMPT + SERVICE WORKER ===
+let deferredInstallPrompt = null;
+const isStandaloneApp = () => (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  if (typeof render === "function") render();
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  if (typeof showToast === "function") showToast("✅ অ্যাপটি আপনার ফোনে ইনস্টল হয়ে গেছে!");
+  if (typeof render === "function") render();
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js").catch(() => {});
+  });
+}
+
+function triggerAppInstall() {
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    deferredInstallPrompt.userChoice.then(() => {
+      deferredInstallPrompt = null;
+      render();
+    });
+    return;
+  }
+  const overlay = document.getElementById("paywall-overlay");
+  const card = document.getElementById("paywall-card");
+  if (!overlay || !card) return;
+  card.innerHTML = `
+    <div style="text-align:center;">
+      <div style="font-size:44px;margin-bottom:6px;">📲</div>
+      <div style="font-size:20px;font-weight:900;color:#0F172A;margin-bottom:6px;">ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
+      <div style="font-size:13px;color:#475569;font-weight:600;line-height:1.5;margin-bottom:14px;">
+        একবার ইনস্টল করলে বারবার ব্রাউজারে যেতে হবে না, ফুল-স্ক্রিন অ্যাপের মতো চলবে এবং আপনার আনলক কোডও সুরক্ষিত থাকবে!
+      </div>
+      <div style="background:#F0F9FF;border:1.5px solid #BAE6FD;border-radius:16px;padding:12px 14px;text-align:left;font-size:13px;font-weight:700;color:#0F172A;line-height:1.7;margin-bottom:14px;">
+        <div>১️⃣ ফেসবুক বা মেসেঞ্জার থেকে খুলে থাকলে উপরে ডানদিকে <b>⋮</b> ট্যাপ করে <b>Open in Chrome</b> দিন।</div>
+        <div>২️⃣ Chrome-এ উপরে ডানদিকে <b>⋮ (৩ ডট)</b> মেনুতে ট্যাপ করুন।</div>
+        <div>৩️⃣ <b>"Add to Home screen"</b> বা <b>"Install app"</b> সিলেক্ট করে <b>Install</b> চাপুন!</div>
+      </div>
+      <button class="primary-btn bn" id="btn-close-install">ঠিক আছে, বুঝেছি ✓</button>
+    </div>
+  `;
+  overlay.classList.add("open");
+  overlay.setAttribute("aria-hidden", "false");
+  document.getElementById("btn-close-install").addEventListener("click", () => {
+    overlay.classList.remove("open");
+    overlay.setAttribute("aria-hidden", "true");
+  });
+}
+
 loadState();
+if (!state.unlocked) {
+  const ck = getUnlockCookie();
+  if (ck && isValidUnlockCode(ck)) {
+    state.unlocked = true;
+    state.unlockCode = ck;
+    saveState();
+  } else {
+    restoreUnlockFromIDB();
+  }
+}
 
 function isEpisodeUnlocked(epId) {
   return state.unlocked || Number(epId) === 1;
@@ -1135,7 +1640,7 @@ function renderPaywall() {
       <div style="text-align:center;">
         <div style="font-size:48px;line-height:1.1;margin-bottom:6px;">🎉</div>
         <div class="pw-hero-badge">✨ মাশাআল্লাহ! Episode 01 কমপ্লিট!</div>
-        <div class="pw-title">মাত্র ২০ টাকা দিয়ে ১,০০০ ওয়ার্ড ব্যাংক আনলক করুন!</div>
+        <div class="pw-title">লঞ্চ অফার: মাত্র ৳৯৯-এ ১,০০০ ওয়ার্ড ব্যাংক আনলক করুন!</div>
         <div class="pw-sub">প্রথম এপিসোডের মতোই আরও ১২৪টি আকর্ষণীয় এপিসোড, স্টুডিও ভয়েস এবং টাইমড কুইজ অপেক্ষা করছে।</div>
       </div>
       <div class="pw-price-box">
@@ -1143,7 +1648,7 @@ function renderPaywall() {
           <div style="font-size:13px;font-weight:700;color:#0F172A;">একবার সাবস্ক্রিপশন</div>
           <div class="pw-price-meta">আজীবন এক্সেস • কোনো মাসিক চার্জ নেই</div>
         </div>
-        <div class="pw-price-big">৳২০</div>
+        <div style="text-align:right;"><div style="font-size:13px;font-weight:800;color:#64748B;text-decoration:line-through;line-height:1;">৳২৫০</div><div class="pw-price-big">৳৯৯</div></div>
       </div>
       <div class="pw-perks">
         <div class="pw-perk">📚 ১,০০০ আরবি শব্দ</div>
@@ -1151,7 +1656,7 @@ function renderPaywall() {
         <div class="pw-perk">🎬 ১২৫টি এপিসোড</div>
         <div class="pw-perk">🏆 ২০০ শব্দের কুইজ</div>
       </div>
-      <button class="primary-btn bn" id="pw-go-pay" style="margin-bottom:9px;">🔓 মাত্র ৳২০ দিয়ে আনলক করুন</button>
+      <button class="primary-btn bn" id="pw-go-pay" style="margin-bottom:9px;">🔓 মাত্র ৳৯৯ দিয়ে আনলক করুন</button>
       <button class="secondary-btn bn" id="pw-try-quiz" style="width:100%;">🏆 আগে EP 01-এর ফ্রি কুইজ খেলুন</button>
       <div class="pw-foot-links">
         <button class="pw-link-btn bn" id="pw-has-code">আগে থেকেই কোড আছে?</button>
@@ -1163,7 +1668,7 @@ function renderPaywall() {
     document.getElementById("pw-try-quiz").onclick = () => {
       closePaywall();
       stopVoice();
-      startQuiz({ levelFilter: "1", count: 8, seconds: 8, episodeId: 1 });
+      openEpisodeQuizPicker(EPISODES[1]);
     };
     document.getElementById("pw-has-code").onclick = () => { pwState.step = "enter_code"; renderPaywall(); };
     return;
@@ -1174,9 +1679,9 @@ function renderPaywall() {
     const mName = isBkash ? "bKash" : "Nagad";
     card.innerHTML = `
       <button class="pw-close" id="pw-close-btn" aria-label="Close">✕</button>
-      <div class="pw-hero-badge">🔓 একবার ৳২০ পেমেন্ট • আজীবন এক্সেস</div>
+      <div class="pw-hero-badge">🔓 রেগুলার <span style="text-decoration:line-through;opacity:0.75;">৳২৫০</span> • আজকের অফার ৳৯৯ (আজীবন)</div>
       <div class="pw-title">১,০০০ আরবি শব্দ আনলক করুন</div>
-      ${pwState.reasonText ? `<div class="pw-sub" style="margin-bottom:10px;color:#0369A1;font-weight:700;">${pwState.reasonText}</div>` : `<div class="pw-sub" style="margin-bottom:10px;">নিচের নম্বরে মাত্র <strong>৳২০ Send Money</strong> করে Transaction ID বসালেই অটো আনলক কোড পাবেন।</div>`}
+      ${pwState.reasonText ? `<div class="pw-sub" style="margin-bottom:10px;color:#0369A1;font-weight:700;">${pwState.reasonText}</div>` : `<div class="pw-sub" style="margin-bottom:10px;">নিচের নম্বরে মাত্র <strong>৳৯৯ Send Money</strong> (রেগুলার ৳২৫০) করে Transaction ID বসালেই অটো আনলক কোড পাবেন।</div>`}
 
       <div class="pw-methods">
         <button class="pw-method-btn ${isBkash ? 'active-bkash' : ''}" id="m-bkash">💗 bKash</button>
@@ -1212,7 +1717,7 @@ function renderPaywall() {
 
       <div class="pw-foot-links">
         <button class="pw-link-btn bn" id="pw-has-code">আগে থেকেই কোড আছে?</button>
-        <a class="pw-wa-link bn" href="https://wa.me/88${PAY_NUMBER}?text=${encodeURIComponent('আসসালামু আলাইকুম, 1000 Arabic Words অ্যাপে ৳২০ পেমেন্ট করেছি।')}" target="_blank" rel="noopener">💬 WhatsApp: ${PAY_NUMBER}</a>
+        <a class="pw-wa-link bn" href="https://wa.me/88${PAY_NUMBER}?text=${encodeURIComponent('আসসালামু আলাইকুম, 1000 Arabic Words অ্যাপে ৳৯৯ পেমেন্ট করেছি।')}" target="_blank" rel="noopener">💬 WhatsApp: ${PAY_NUMBER}</a>
       </div>
     `;
 
@@ -1313,7 +1818,7 @@ function renderPaywall() {
         <input class="pw-input" id="inp-existing-code" type="text" placeholder="SHORIF-XXXX-XXXX" style="text-align:center;letter-spacing:1px;text-transform:uppercase;">
       </div>
       <button class="primary-btn bn" id="pw-verify-code" style="margin-bottom:10px;">🔓 আনলক করুন</button>
-      <button class="secondary-btn bn" id="pw-back-pay" style="width:100%;">← নতুন করে ৳২০ পেমেন্ট করুন</button>
+      <button class="secondary-btn bn" id="pw-back-pay" style="width:100%;">← নতুন করে ৳৯৯ পেমেন্ট করুন</button>
     `;
     document.getElementById("pw-close-btn").onclick = closePaywall;
     document.getElementById("pw-back-pay").onclick = () => { pwState.step = "pay"; renderPaywall(); };
@@ -1403,6 +1908,23 @@ function playWordBilingual(word, onDone) {
         a2.play().catch(() => { if (onDone) onDone(); });
       }, 200);
     };
+    a1.onerror = () => { if (onDone) onDone(); };
+    a1.play().catch(() => { if (onDone) onDone(); });
+  } else if (onDone) {
+    onDone();
+  }
+}
+
+
+function playWordArabicOnly(word, onDone) {
+  if (state.muted) { if (onDone) onDone(); return; }
+  stopVoice();
+  const audioKey = word.key || word.id;
+  const arClip = audioKey && ASSETS.audio[audioKey + "_ar"];
+  if (arClip) {
+    const a1 = new Audio(arClip);
+    activeAudioEl = a1;
+    a1.onended = () => { if (onDone) onDone(); };
     a1.onerror = () => { if (onDone) onDone(); };
     a1.play().catch(() => { if (onDone) onDone(); });
   } else if (onDone) {
@@ -1529,12 +2051,14 @@ function render() {
   else if (state.tab === "quiz_play") renderQuizPlay(main);
   else if (state.tab === "quiz_result") renderQuizResult(main);
   else if (state.tab === "progress") renderProgress(main);
+  syncBottomInstallPopup();
 }
 
 function renderHome(main) {
   const learnedCount = Object.keys(state.learned).length;
   const pct = Math.min(100, Math.round((learnedCount / 1000) * 100));
   main.innerHTML = `
+
     <div class="hero-card">
       <span class="hero-sparkle s1">✨</span>
       <span class="hero-sparkle s2">🌟</span>
@@ -1548,10 +2072,10 @@ function renderHome(main) {
     ${!state.unlocked ? `
       <div class="unlock-banner bn" id="home-unlock-banner">
         <div class="unlock-banner-txt">
-          <div class="unlock-banner-title">🔓 মাত্র ৳২০-এ ১,০০০ আরবি শব্দ আনলক করুন!</div>
+          <div class="unlock-banner-title">🔓 <span style="text-decoration:line-through;opacity:0.65;font-size:12.5px;">৳২৫০</span> মাত্র ৳৯৯-এ ১,০০০ আরবি শব্দ!</div>
           <div class="unlock-banner-sub">EP 01 সম্পূর্ণ ফ্রি • বাকি ১২৪টি এপিসোড আজীবন এক্সেস</div>
         </div>
-        <button class="unlock-banner-cta bn" type="button">আনলক (৳২০)</button>
+        <button class="unlock-banner-cta bn" type="button">আনলক (৳৯৯)</button>
       </div>
     ` : `
       <div class="pro-active-banner bn">
@@ -1584,7 +2108,7 @@ function renderHome(main) {
               <span class="level-pill-tag">EP ${String(lv.epStart).padStart(2,'0')}–${lv.epEnd}</span>
               ${!state.unlocked ? (lv.id === 1
                 ? `<span class="level-free-tag">EP 01 FREE</span>`
-                : `<span class="level-lock-tag">🔒 ৳20 Unlock</span>`)
+                : `<span class="level-lock-tag">🔒 ৳99 Unlock</span>`)
               : `<span class="level-pill-tag" style="color:${lv.color};">${lCount} / 200 Words</span>`}
             </div>
           </div>
@@ -1612,6 +2136,8 @@ function renderHome(main) {
       render();
     });
   });
+
+
 }
 
 function renderLevel(main) {
@@ -1629,7 +2155,7 @@ function renderLevel(main) {
       const unlocked = isEpisodeUnlocked(ep.id);
       const badgeTxt = unlocked
         ? (ep.id === 1 && !state.unlocked ? `EP 01 • FREE` : `EP ${String(ep.id).padStart(2,'0')} • PLAY`)
-        : `🔒 EP ${String(ep.id).padStart(2,'0')} • ৳20`;
+        : `🔒 EP ${String(ep.id).padStart(2,'0')} • ৳99`;
       const badgeBg = unlocked ? (ep.id === 1 && !state.unlocked ? "#16A34A" : pal.badge) : "#64748B";
       cards.push(`
         <div class="ep-card ${unlocked ? 'playable' : 'locked-ep'}" data-ep="${ep.id}" data-ep-title="${ep.en}" style="background:${pal.bg};box-shadow:0 6px 0 ${pal.lip}, 0 12px 22px rgba(15,23,42,0.07);">
@@ -1640,7 +2166,7 @@ function renderLevel(main) {
           </div>
           <div class="ep-ar ar">${ep.ar}</div>
           <div class="ep-en">${ep.en}</div>
-          <div class="ep-stars-pill">${unlocked ? `${starStr} ${doneCount}/8` : '🔒 ৳20 Lifetime'}</div>
+          <div class="ep-stars-pill">${unlocked ? `${starStr} ${doneCount}/8` : '🔒 ৳99 Lifetime'}</div>
         </div>
       `);
     } else {
@@ -1683,7 +2209,7 @@ function renderLevel(main) {
   main.querySelectorAll(".ep-card.locked-ep").forEach(el => {
     el.addEventListener("click", () => {
       playSfx("pop");
-      openPaywall("pay", `🔒 Episode ${String(el.dataset.ep).padStart(2,'0')} (${el.dataset.epTitle}) আনলক করতে মাত্র ৳২০ (আজীবন এক্সেস) পেমেন্ট করুন!`);
+      openPaywall("pay", `🔒 Episode ${String(el.dataset.ep).padStart(2,'0')} (${el.dataset.epTitle}) আনলক করতে রেগুলার ৳২৫০-এর বদলে মাত্র ৳৯৯ (আজীবন এক্সেস) পেমেন্ট করুন!`);
     });
   });
   main.querySelectorAll(".ep-card.soon").forEach(el => {
@@ -1745,7 +2271,8 @@ function renderBoard(main) {
   });
   document.getElementById("btn-ep-quiz").addEventListener("click", () => {
     stopVoice();
-    startQuiz({ levelFilter: String(ep.level), count: ep.words.length, seconds: 8, episodeId: ep.id });
+    playSfx("pop");
+    openEpisodeQuizPicker(ep);
   });
 
   const grid = document.getElementById("vocab-grid");
@@ -1805,32 +2332,60 @@ function renderBoard(main) {
 }
 
 // ------------------------------------------------------------------
-// TIMED QUIZ CHALLENGE (50 / 100 / 150 / 200 WORDS + EPISODE MODE)
+// 3-MODE KIDS QUIZ ENGINE (Listen & Pick Picture + Drag & Match Watermark + Classic Read Quiz)
 // ------------------------------------------------------------------
 function renderQuizSetup(main) {
   const cfg = state.quizCfg;
+  if (!cfg.mode) cfg.mode = "listen_pic";
   const isFree = !state.unlocked;
   const poolSize = isFree ? 8 : getAllWords(cfg.levelFilter).length;
+  const modeLabel = cfg.mode === "listen_pic" ? "Listen & Pick Picture" : cfg.mode === "drag_shadow" ? "Drag & Match Shadow" : "Classic Arabic Quiz";
+
   main.innerHTML = `
     <div class="quiz-panel">
-      <div style="text-align:center;margin-bottom:14px;">
-        <div style="font-size:38px;">🏆</div>
-        <div style="font-size:22px;font-weight:900;">Timed Quiz Challenge</div>
-        <div class="ar" style="font-size:20px;font-weight:800;color:#0284C7;">تَحَدِّي الْكَلِمَات</div>
-        <div style="font-size:13px;color:#64748B;font-weight:600;margin-top:4px;">See the picture, beat the timer, and tap the right Arabic word!</div>
+      <div style="text-align:center;margin-bottom:12px;">
+        <div style="font-size:36px;">🎮</div>
+        <div style="font-size:21px;font-weight:900;">Kids Quiz Games</div>
+        <div class="ar" style="font-size:19px;font-weight:800;color:#0284C7;">أَلْعَابُ وَتَحَدِّي الْكَلِمَات</div>
+        <div class="bn" style="font-size:12.5px;color:#64748B;font-weight:600;margin-top:3px;">ছোট ও বড় সব বাচ্চাদের জন্য ৩টি মজার কুইজ গেম!</div>
       </div>
 
       ${isFree ? `
         <div class="unlock-banner bn" id="quiz-unlock-banner" style="margin-bottom:14px;">
           <div class="unlock-banner-txt">
-            <div class="unlock-banner-title">🎁 ফ্রি প্রিভিউ: EP 01 (৮ শব্দের কুইজ)</div>
-            <div class="unlock-banner-sub">৫০–২০০ শব্দের বড় কুইজ আনলক করতে মাত্র ৳২০!</div>
+            <div class="unlock-banner-title">🎁 ফ্রি প্রিভিউ: EP 01 (সব ৩টি গেম ফ্রি!)</div>
+            <div class="unlock-banner-sub">সব ১২৫ পর্ব ও ৩টি কুইজ গেম আনলক মাত্র ৳৯৯ <span style="text-decoration:line-through;opacity:0.7;">(৳২৫০)</span>!</div>
           </div>
-          <button class="unlock-banner-cta bn" type="button">৳২০ আনলক</button>
+          <button class="unlock-banner-cta bn" type="button">৳৯৯ আনলক</button>
         </div>
       ` : ''}
 
-      <div style="font-size:13px;font-weight:900;color:#334155;">1. Select Level Scope</div>
+      <div style="font-size:13px;font-weight:900;color:#334155;" class="bn">১. কুইজ গেমের ধরন বাছুন (Choose Game Mode)</div>
+      <div class="mode-grid" id="q-modes">
+        <button class="mode-card ${cfg.mode === 'listen_pic' ? 'selected' : ''}" data-mode="listen_pic" type="button">
+          <div class="mode-ico">🎧</div>
+          <div>
+            <div class="mode-title bn">শুনে সঠিক ছবি বাছুন <span class="mode-badge">ছোট বাচ্চাদের জন্য</span></div>
+            <div class="mode-sub bn">আরবি অডিও শুনবে আর ৪টি ছবির মধ্য থেকে সঠিক ছবিতে ট্যাপ করবে! (পড়া লাগবে না)</div>
+          </div>
+        </button>
+        <button class="mode-card ${cfg.mode === 'drag_shadow' ? 'selected' : ''}" data-mode="drag_shadow" type="button">
+          <div class="mode-ico">🧩</div>
+          <div>
+            <div class="mode-title bn">ছবি টেনে জলছাপে মিলাও <span class="mode-badge" style="background:#EA580C;">নতুন গেম</span></div>
+            <div class="mode-sub bn">রঙিন ছবি আঙুল দিয়ে টেনে বামের জলছাপে (আরবি + ইংরেজিসহ) মিলাবে ও অডিও শুনবে!</div>
+          </div>
+        </button>
+        <button class="mode-card ${cfg.mode === 'classic' ? 'selected' : ''}" data-mode="classic" type="button">
+          <div class="mode-ico">📖</div>
+          <div>
+            <div class="mode-title bn">ছবি দেখে আরবি শব্দ বাছুন</div>
+            <div class="mode-sub bn">যারা আরবি পড়তে পারে তাদের জন্য — ছবি ও ইংরেজি দেখে সঠিক আরবি শব্দ বাছবে।</div>
+          </div>
+        </button>
+      </div>
+
+      <div style="font-size:13px;font-weight:900;color:#334155;">2. Select Level Scope</div>
       <div class="option-row" id="q-levels">
         ${isFree ? `
           <button class="chip-btn selected" data-lv="ep1">EP 01 Free (8 Words)</button>
@@ -1842,35 +2397,39 @@ function renderQuizSetup(main) {
         `}
       </div>
 
-      <div style="font-size:13px;font-weight:900;color:#334155;">2. Challenge Size (Words)</div>
+      <div style="font-size:13px;font-weight:900;color:#334155;">3. Challenge Size (Words)</div>
       <div class="option-row" id="q-counts">
-        ${[8, 50, 100, 150, 200].map(c => {
+        ${[8, 20, 50, 100, 200].map(c => {
           const lockCnt = isFree && c > 8;
           return `<button class="chip-btn ${lockCnt ? 'locked-chip' : (cfg.count === c || (isFree && c === 8) ? 'selected' : '')}" data-cnt="${c}" ${lockCnt ? 'data-locked="1"' : ''}>${lockCnt ? '🔒 ' : ''}${c} Words</button>`;
         }).join("")}
       </div>
 
-      <div style="font-size:13px;font-weight:900;color:#334155;">3. Timer per Picture</div>
-      <div class="option-row" id="q-secs">
-        ${[[12, "Relaxed (12s)"], [8, "Standard (8s)"], [5, "Fast (5s)"]].map(([s, lbl]) => `
-          <button class="chip-btn ${cfg.seconds === s ? 'selected' : ''}" data-sec="${s}">${lbl}</button>
-        `).join("")}
-      </div>
+      ${cfg.mode !== 'drag_shadow' ? `
+        <div style="font-size:13px;font-weight:900;color:#334155;">4. Timer per Question</div>
+        <div class="option-row" id="q-secs">
+          ${[[15, "Kids Relaxed (15s)"], [10, "Standard (10s)"], [6, "Fast (6s)"]].map(([s, lbl]) => `
+            <button class="chip-btn ${cfg.seconds === s ? 'selected' : ''}" data-sec="${s}">${lbl}</button>
+          `).join("")}
+        </div>
+      ` : `<div class="bn" style="font-size:12px;color:#047857;font-weight:700;margin-bottom:12px;text-align:center;">✨ জলছাপ ম্যাচিং গেমে কোনো টাইমারের চাপ নেই — বাচ্চারা আরামে খেলতে পারবে!</div>`}
 
-      <div style="font-size:12px;color:#64748B;font-weight:700;margin-bottom:14px;text-align:center;">
-        ${isFree ? 'EP 01 (Means of Transportation) — 8 free words ready for quiz!' : `${poolSize} live vocabulary words active in this scope ${cfg.count > poolSize ? `(marathon shuffles across all ${poolSize} live words)` : ''}.`}
-      </div>
-
-      <button class="primary-btn" id="btn-start-quiz">🚀 ${isFree ? 'Start Free EP 01 Quiz (8 Words)' : `Start ${cfg.count}-Word Challenge`}</button>
+      <button class="primary-btn" id="btn-start-quiz">🚀 Start ${modeLabel} (${isFree ? 8 : cfg.count} Words)</button>
     </div>
   `;
 
   const qBanner = document.getElementById("quiz-unlock-banner");
   if (qBanner) qBanner.addEventListener("click", () => { playSfx("pop"); openPaywall("pay"); });
 
+  main.querySelectorAll("#q-modes .mode-card").forEach(b => b.addEventListener("click", () => {
+    playSfx("pop");
+    state.quizCfg.mode = b.dataset.mode;
+    render();
+  }));
+
   main.querySelectorAll("[data-locked='1']").forEach(b => b.addEventListener("click", () => {
     playSfx("pop");
-    openPaywall("pay", "🔒 সব লেভেল ও ৫০–২০০ শব্দের বড় কুইজ আনলক করতে মাত্র ৳২০ (আজীবন এক্সেস) পেমেন্ট করুন!");
+    openPaywall("pay", "🔒 সব লেভেল ও ৩টি কুইজ গেম আনলক করতে মাত্র ৳৯৯ (রেগুলার ৳২৫০ • আজীবন এক্সেস) পেমেন্ট করুন!");
   }));
 
   if (!isFree) {
@@ -1886,10 +2445,11 @@ function renderQuizSetup(main) {
   }));
   document.getElementById("btn-start-quiz").addEventListener("click", () => {
     playSfx("pop");
+    const mode = state.quizCfg.mode || "listen_pic";
     if (isFree) {
-      startQuiz({ levelFilter: "1", count: 8, seconds: state.quizCfg.seconds, episodeId: 1 });
+      startQuiz({ levelFilter: "1", count: 8, seconds: state.quizCfg.seconds || 10, episodeId: 1, mode });
     } else {
-      startQuiz({ ...state.quizCfg, episodeId: null });
+      startQuiz({ ...state.quizCfg, episodeId: null, mode });
     }
   });
 }
@@ -1904,11 +2464,11 @@ function shuffle(arr) {
 }
 
 function startQuiz(cfg, customWords = null) {
+  const mode = cfg.mode || state.quizCfg.mode || "listen_pic";
   let pool = customWords || getAllWords(cfg.levelFilter, cfg.episodeId);
   if (pool.length < 4) pool = getAllWords("all");
   const allPool = getAllWords("all");
 
-  // Build exact requested question count (50 / 100 / 150 / 200 or 8)
   let questions = [];
   while (questions.length < cfg.count) {
     questions = questions.concat(shuffle(pool));
@@ -1916,7 +2476,7 @@ function startQuiz(cfg, customWords = null) {
   questions = questions.slice(0, cfg.count);
 
   state.quizRun = {
-    cfg,
+    cfg: { ...cfg, mode },
     allPool,
     questions,
     idx: 0,
@@ -1937,8 +2497,356 @@ function renderQuizPlay(main) {
     finishQuiz();
     return;
   }
+  const mode = run.cfg.mode || "listen_pic";
+  if (mode === "listen_pic") {
+    renderQuizListenPic(main, run);
+  } else if (mode === "drag_shadow") {
+    renderQuizDragShadow(main, run);
+  } else {
+    renderQuizClassic(main, run);
+  }
+}
+
+// --- MODE 1: LISTEN TO ARABIC AUDIO & TAP MATCHING PICTURE ---
+function renderQuizListenPic(main, run) {
   const target = run.questions[run.idx];
-  // Smart distractors: never duplicate Arabic/English/emoji, and prefer same-level words for fair challenge
+  const safePool = run.allPool.filter(w =>
+    w.id !== target.id &&
+    w.ar !== target.ar &&
+    w.en.toLowerCase() !== target.en.toLowerCase() &&
+    (!target.emoji || w.emoji !== target.emoji)
+  );
+  const sameLevel = safePool.filter(w => w.epLevel === target.epLevel);
+  const dPool = sameLevel.length >= 3 ? sameLevel : safePool;
+  const distractors = shuffle(dPool).slice(0, 3);
+  const choices = shuffle([target, ...distractors]);
+
+  main.innerHTML = `
+    <div class="board-header">
+      <button class="back-btn" id="btn-quit-quiz">✕ Quit</button>
+      <div class="header-stats">
+        <div class="stat-chip">${run.idx + 1} / ${run.questions.length}</div>
+        <div class="stat-chip" style="color:#EA580C;">🔥 ${run.streak}</div>
+        <div class="stat-chip" style="color:#16A34A;">✓ ${run.score}</div>
+      </div>
+    </div>
+
+    <div class="quiz-panel" style="margin:8px 12px;">
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#475569;">
+        <span class="bn">🎧 শুনে সঠিক ছবিতে ট্যাপ করো!</span>
+        <span id="q-timer-text">${run.cfg.seconds}s</span>
+      </div>
+      <div class="timer-track"><div class="timer-fill" id="q-timer-fill" style="width:100%;"></div></div>
+
+      <div class="listen-stage" id="listen-replay-box">
+        <button class="listen-spk-btn" type="button" aria-label="Replay Arabic Audio">🔊</button>
+        <div class="ar" style="font-size:40px;font-weight:900;color:#0F172A;margin-top:8px;">${target.ar}</div>
+        <div class="bn" style="font-size:12px;font-weight:700;color:#0369A1;margin-top:4px;">আবার শুনতে এখানে ট্যাপ করুন</div>
+      </div>
+
+      <div class="pic-choices-grid" id="pic-choices">
+        ${choices.map(c => {
+          const hasImg = c.key && ASSETS.images[c.key];
+          return `
+            <button class="pic-choice-btn" data-wid="${c.id}" type="button">
+              ${hasImg ? `<img src="${ASSETS.images[c.key]}" alt="${c.en}">` : `<div class="pic-emo">${c.emoji}</div>`}
+            </button>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-quit-quiz").addEventListener("click", () => {
+    clearQuizTimer(); stopVoice();
+    state.tab = "quiz"; render();
+  });
+
+  // Auto-play Arabic word immediately!
+  playWordArabicOnly(target);
+  document.getElementById("listen-replay-box").addEventListener("click", () => {
+    playWordArabicOnly(target);
+  });
+
+  run.locked = false;
+  let timeLeft = (run.cfg.seconds || 10) * 1000;
+  const totalMs = timeLeft;
+
+  const handleAnswer = (pickedId, btnEl) => {
+    if (run.locked) return;
+    run.locked = true;
+    clearQuizTimer();
+
+    const correctBtn = main.querySelector(`.pic-choice-btn[data-wid="${target.id}"]`);
+    if (pickedId === target.id) {
+      run.score++;
+      run.streak++;
+      if (run.streak > run.bestStreak) run.bestStreak = run.streak;
+      if (btnEl) btnEl.classList.add("correct");
+      playSfx("correct");
+    } else {
+      run.streak = 0;
+      if (!run.missed.some(m => m.id === target.id)) run.missed.push(target);
+      if (btnEl) btnEl.classList.add("wrong");
+      if (correctBtn) correctBtn.classList.add("correct");
+      playSfx("wrong");
+    }
+
+    playWordBilingual(target, () => {});
+    setTimeout(() => {
+      if (state.tab !== "quiz_play") return;
+      run.idx++;
+      if (run.idx >= run.questions.length) finishQuiz();
+      else renderQuizPlay(main);
+    }, 1250);
+  };
+
+  main.querySelectorAll(".pic-choice-btn").forEach(btn => {
+    btn.addEventListener("click", () => handleAnswer(btn.dataset.wid, btn));
+  });
+
+  clearQuizTimer();
+  quizTimerId = setInterval(() => {
+    timeLeft -= 100;
+    const pct = Math.max(0, (timeLeft / totalMs) * 100);
+    const fill = document.getElementById("q-timer-fill");
+    const txt = document.getElementById("q-timer-text");
+    if (fill) fill.style.width = pct + "%";
+    if (txt) txt.textContent = Math.max(0, Math.ceil(timeLeft / 1000)) + "s";
+    if (timeLeft <= 0) handleAnswer(null, null);
+  }, 100);
+}
+
+// --- MODE 2: DRAG & MATCH COLORFUL PICTURE TO WATERMARK SHADOW (জলছাপ ম্যাচিং) ---
+function renderQuizDragShadow(main, run) {
+  clearQuizTimer();
+  const batchSize = Math.min(4, run.questions.length - run.idx);
+  const batch = run.questions.slice(run.idx, run.idx + batchSize);
+  const leftSlots = shuffle(batch);   // Watermark targets (Left)
+  const rightCards = shuffle(batch);  // Colorful draggable cards (Right)
+  const matchedIds = new Set();
+  const roundMissed = new Set();
+  let selectedCardId = null;
+
+  const roundNum = Math.floor(run.idx / 4) + 1;
+  const totalRounds = Math.ceil(run.questions.length / 4);
+
+  main.innerHTML = `
+    <div class="board-header">
+      <button class="back-btn" id="btn-quit-quiz">✕ Quit</button>
+      <div class="header-stats">
+        <div class="stat-chip">Round ${roundNum} / ${totalRounds}</div>
+        <div class="stat-chip" style="color:#16A34A;">✓ ${run.score} / ${run.questions.length}</div>
+      </div>
+    </div>
+
+    <div class="quiz-panel" style="margin:8px 10px;padding:14px 12px;">
+      <div class="bn" style="text-align:center;font-size:13px;font-weight:800;color:#0F172A;">
+        🧩 ডানের রঙিন ছবি টেনে (বা ট্যাপ করে) বামের সঠিক জলছাপে মিলাও!
+      </div>
+
+      <div class="match-board" id="match-board">
+        <div class="match-col">
+          <div class="match-col-hdr bn">জলছাপ (এখানে মিলাও)</div>
+          ${leftSlots.map(w => {
+            const hasImg = w.key && ASSETS.images[w.key];
+            return `
+              <div class="shadow-slot" data-slot-id="${w.id}">
+                <button class="slot-spk" data-spk-id="${w.id}" type="button" title="Hear Arabic">🔊</button>
+                <div class="watermark-art">
+                  ${hasImg ? `<img src="${ASSETS.images[w.key]}" alt="${w.en}">` : `<div class="wm-emo">${w.emoji}</div>`}
+                </div>
+                <div class="wm-labels">
+                  <div class="wm-ar">${w.ar}</div>
+                  <div class="wm-en">${w.en}</div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="match-col">
+          <div class="match-col-hdr bn">রঙিন ছবি (টেনে নাও 👆)</div>
+          ${rightCards.map(w => {
+            const hasImg = w.key && ASSETS.images[w.key];
+            return `
+              <div class="drag-card" data-drag-id="${w.id}">
+                ${hasImg ? `<img src="${ASSETS.images[w.key]}" alt="${w.en}">` : `<div class="dc-emo">${w.emoji}</div>`}
+                <div class="drag-hint bn">👆 টেনে মিলাও</div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-quit-quiz").addEventListener("click", () => {
+    stopVoice();
+    state.tab = "quiz"; render();
+  });
+
+  const wordById = {};
+  batch.forEach(w => { wordById[w.id] = w; });
+
+  // Tap speaker on any watermark slot to hear Arabic word
+  main.querySelectorAll(".slot-spk").forEach(btn => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const w = wordById[btn.dataset.spkId];
+      if (w) playWordArabicOnly(w);
+    });
+  });
+
+  function attemptMatch(cardId, slotEl) {
+    if (!cardId || !slotEl) return;
+    const slotId = slotEl.dataset.slotId;
+    if (matchedIds.has(slotId) || matchedIds.has(cardId)) return;
+
+    const cardEl = main.querySelector(`.drag-card[data-drag-id="${cardId}"]`);
+    if (cardId === slotId) {
+      matchedIds.add(slotId);
+      slotEl.classList.add("matched");
+      if (!slotEl.querySelector(".slot-check")) {
+        const chk = document.createElement("div");
+        chk.className = "slot-check";
+        chk.textContent = "✓";
+        slotEl.appendChild(chk);
+      }
+      if (cardEl) {
+        cardEl.classList.remove("selected-pick");
+        cardEl.classList.add("used");
+      }
+      selectedCardId = null;
+
+      if (!roundMissed.has(slotId)) {
+        run.score++;
+        run.streak++;
+        if (run.streak > run.bestStreak) run.bestStreak = run.streak;
+      }
+      playSfx("correct");
+      playWordBilingual(wordById[slotId]);
+
+      if (matchedIds.size === batch.length) {
+        setTimeout(() => {
+          if (state.tab !== "quiz_play") return;
+          run.idx += batch.length;
+          if (run.idx >= run.questions.length) finishQuiz();
+          else renderQuizPlay(main);
+        }, 1250);
+      }
+    } else {
+      roundMissed.add(cardId);
+      run.streak = 0;
+      if (!run.missed.some(m => m.id === cardId)) run.missed.push(wordById[cardId]);
+      slotEl.classList.add("wrong-flash");
+      playSfx("wrong");
+      setTimeout(() => slotEl.classList.remove("wrong-flash"), 420);
+    }
+  }
+
+  // Tap-to-match fallback for toddlers
+  main.querySelectorAll(".shadow-slot").forEach(slotEl => {
+    slotEl.addEventListener("click", () => {
+      if (selectedCardId) {
+        attemptMatch(selectedCardId, slotEl);
+      } else {
+        const w = wordById[slotEl.dataset.slotId];
+        if (w) playWordArabicOnly(w);
+      }
+    });
+  });
+
+  // Smooth Pointer Events Drag & Drop (works on Android Touch + Mouse!)
+  let ghostEl = null;
+  let draggingId = null;
+  let startX = 0, startY = 0;
+  let movedFar = false;
+
+  function clearHover() {
+    main.querySelectorAll(".shadow-slot.hover-target").forEach(s => s.classList.remove("hover-target"));
+  }
+
+  function findSlotAt(x, y) {
+    const slots = main.querySelectorAll(".shadow-slot");
+    for (const s of slots) {
+      if (s.classList.contains("matched")) continue;
+      const r = s.getBoundingClientRect();
+      if (x >= r.left - 12 && x <= r.right + 12 && y >= r.top - 10 && y <= r.bottom + 10) {
+        return s;
+      }
+    }
+    return null;
+  }
+
+  main.querySelectorAll(".drag-card").forEach(cardEl => {
+    cardEl.addEventListener("pointerdown", (e) => {
+      const cid = cardEl.dataset.dragId;
+      if (matchedIds.has(cid)) return;
+      e.preventDefault();
+      draggingId = cid;
+      startX = e.clientX;
+      startY = e.clientY;
+      movedFar = false;
+
+      // Play Arabic word immediately when child touches the picture!
+      playWordArabicOnly(wordById[cid]);
+
+      // Create floating ghost
+      const w = wordById[cid];
+      const hasImg = w.key && ASSETS.images[w.key];
+      ghostEl = document.createElement("div");
+      ghostEl.className = "drag-ghost";
+      ghostEl.innerHTML = hasImg ? `<img src="${ASSETS.images[w.key]}" alt="${w.en}">` : `<div class="dc-emo">${w.emoji}</div>`;
+      ghostEl.style.left = e.clientX + "px";
+      ghostEl.style.top = e.clientY + "px";
+      ghostEl.style.opacity = "0";
+      document.body.appendChild(ghostEl);
+
+      cardEl.setPointerCapture(e.pointerId);
+    });
+
+    cardEl.addEventListener("pointermove", (e) => {
+      if (!draggingId || !ghostEl) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.hypot(dx, dy) > 8) movedFar = true;
+      if (movedFar) {
+        ghostEl.style.opacity = "1";
+        ghostEl.style.left = e.clientX + "px";
+        ghostEl.style.top = e.clientY + "px";
+        clearHover();
+        const hit = findSlotAt(e.clientX, e.clientY);
+        if (hit) hit.classList.add("hover-target");
+      }
+    });
+
+    const finishPointer = (e) => {
+      if (!draggingId) return;
+      const cid = draggingId;
+      draggingId = null;
+      if (ghostEl) { ghostEl.remove(); ghostEl = null; }
+      clearHover();
+
+      if (movedFar) {
+        const hit = findSlotAt(e.clientX, e.clientY);
+        if (hit) attemptMatch(cid, hit);
+      } else {
+        // Treated as a tap-select!
+        main.querySelectorAll(".drag-card.selected-pick").forEach(c => c.classList.remove("selected-pick"));
+        selectedCardId = cid;
+        cardEl.classList.add("selected-pick");
+      }
+    };
+
+    cardEl.addEventListener("pointerup", finishPointer);
+    cardEl.addEventListener("pointercancel", finishPointer);
+  });
+}
+
+// --- MODE 3: CLASSIC PICTURE + ENGLISH -> PICK ARABIC WORD ---
+function renderQuizClassic(main, run) {
+  const target = run.questions[run.idx];
   const safePool = run.allPool.filter(w =>
     w.id !== target.id &&
     w.ar !== target.ar &&
@@ -1986,7 +2894,7 @@ function renderQuizPlay(main) {
   });
 
   run.locked = false;
-  let timeLeft = run.cfg.seconds * 1000;
+  let timeLeft = (run.cfg.seconds || 10) * 1000;
   const totalMs = timeLeft;
 
   const handleAnswer = (pickedId, btnEl) => {
@@ -2009,7 +2917,6 @@ function renderQuizPlay(main) {
       playSfx("wrong");
     }
 
-    // Speak Arabic + English briefly then advance
     playWordBilingual(target, () => {});
     setTimeout(() => {
       if (state.tab !== "quiz_play") return;
@@ -2085,7 +2992,7 @@ function renderQuizResult(main) {
       ` : ''}
       ${!state.unlocked ? `
         <button class="primary-btn bn" id="btn-quiz-unlock" style="margin-bottom:10px;background:linear-gradient(135deg,#F59E0B,#EA580C);box-shadow:0 6px 0 #C2410C;">
-          🔓 মাত্র ৳২০-এ বাকি ১,০০০ শব্দ আনলক করুন
+          🔓 মাত্র ৳৯৯-এ (রেগুলার ৳২৫০) ১,০০০ শব্দ আনলক করুন
         </button>
       ` : ''}
       <button class="primary-btn" id="btn-play-again" style="margin-bottom:10px;">▶ Play Again</button>
@@ -2130,21 +3037,153 @@ function renderProgress(main) {
       <div class="bn" style="margin-top:14px;padding:12px 14px;border-radius:18px;background:${state.unlocked ? '#DCFCE7' : '#FEF3C7'};border:1.5px solid ${state.unlocked ? '#86EFAC' : '#FDE68A'};text-align:center;">
         ${state.unlocked ? `
           <div style="font-size:13.5px;font-weight:800;color:#166534;">✅ লাইফটাইম এক্সেস অ্যাক্টিভ!</div>
-          ${state.unlockCode ? `<div style="font-size:12px;font-weight:700;color:#047857;margin-top:3px;">আপনার কোড: <span style="font-family:monospace;">${state.unlockCode}</span></div>` : ''}
+          ${state.unlockCode ? `
+            <div style="font-size:12px;font-weight:700;color:#047857;margin-top:3px;">আপনার কোড: <span style="font-family:monospace;font-weight:900;">${state.unlockCode}</span></div>
+            <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
+              <button class="secondary-btn bn" id="btn-copy-backup-link" style="padding:8px 12px;font-size:12px;border-color:#86EFAC;color:#166534;">🔗 ব্যাকআপ লিংক কপি</button>
+              <a class="secondary-btn bn" href="https://wa.me/?text=${encodeURIComponent('আমার @Shorif 1,000 Arabic Words অ্যাপের লাইফটাইম আনলক কোড: ' + state.unlockCode + '\nসরাসরি আনলক লিংক: https://arabic-1000-words.vercel.app/?code=' + state.unlockCode)}" target="_blank" rel="noopener" style="padding:8px 12px;font-size:12px;border-color:#86EFAC;color:#166534;text-decoration:none;">💬 WhatsApp-এ সেভ রাখুন</a>
+            </div>
+          ` : ''}
         ` : `
           <div style="font-size:13.5px;font-weight:800;color:#92400E;margin-bottom:6px;">🔒 ফ্রি প্রিভিউ মোড (EP 01)</div>
-          <button class="primary-btn bn" id="btn-prog-unlock" style="padding:10px 14px;font-size:13.5px;">🔓 মাত্র ৳২০-এ ১,০০০ শব্দ আনলক করুন</button>
+          <button class="primary-btn bn" id="btn-prog-unlock" style="padding:10px 14px;font-size:13.5px;">🔓 <span style="text-decoration:line-through;opacity:0.75;">৳২৫০</span> মাত্র ৳৯৯-এ আনলক করুন</button>
         `}
       </div>
 
       <button class="secondary-btn" id="btn-reset-prog" style="width:100%;margin-top:12px;color:#DC2626;border-color:#FECACA;">Reset Learning Progress</button>
+
+      ${isStandaloneApp() ? `
+        <div class="bn" style="margin-top:14px;padding:11px 14px;border-radius:16px;background:#ECFDF5;border:1.5px solid #A7F3D0;text-align:center;font-size:12.5px;font-weight:800;color:#065F46;">
+          ✅ অ্যাপটি আপনার ফোনে ইনস্টল করা আছে!
+        </div>
+      ` : `
+        <div class="stars-install-card bn" id="stars-install-card">
+          <div>
+            <div style="font-size:13.5px;font-weight:900;">📲 ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
+            <div style="font-size:11.5px;opacity:0.93;font-weight:600;margin-top:2px;">বারবার ব্রাউজারে যাওয়ার ঝামেলা নেই • আনলক কোড থাকবে সুরক্ষিত</div>
+          </div>
+          <button class="install-banner-cta bn" id="btn-stars-install" type="button">ইনস্টল করুন</button>
+        </div>
+      `}
     </div>
   `;
+  const copyBackupBtn = document.getElementById("btn-copy-backup-link");
+  if (copyBackupBtn) {
+    copyBackupBtn.addEventListener("click", () => {
+      const link = "https://arabic-1000-words.vercel.app/?code=" + state.unlockCode;
+      if (navigator.clipboard) navigator.clipboard.writeText(link).catch(() => {});
+      showToast("✅ ব্যাকআপ আনলক লিংক কপি হয়েছে!");
+    });
+  }
   const progUnlock = document.getElementById("btn-prog-unlock");
   if (progUnlock) progUnlock.addEventListener("click", () => { playSfx("pop"); openPaywall("pay"); });
   document.getElementById("btn-reset-prog").addEventListener("click", () => {
     state.learned = {}; state.stars = 0; state.quizHistory = [];
     saveState(); showToast("Learning progress reset (Lifetime unlock kept safe!)."); render();
+  });
+  const starsInstBtn = document.getElementById("btn-stars-install");
+  if (starsInstBtn) {
+    starsInstBtn.addEventListener("click", () => { playSfx("pop"); triggerAppInstall(); });
+  }
+}
+
+// === FLOATING BOTTOM INSTALL POPUP (DISMISSIBLE) ===
+function syncBottomInstallPopup() {
+  let pop = document.getElementById("pwa-bottom-popup");
+  const dismissed = sessionStorage.getItem("shorif_install_dismissed") === "1";
+  const hideOnTab = (state.tab === "quiz_play" || state.tab === "progress");
+  if (isStandaloneApp() || dismissed || hideOnTab) {
+    if (pop) pop.classList.add("hidden");
+    return;
+  }
+  if (!pop) {
+    pop = document.createElement("div");
+    pop.id = "pwa-bottom-popup";
+    pop.className = "pwa-bottom-popup bn";
+    pop.innerHTML = `
+      <button class="pwa-popup-close" id="pwa-popup-close" type="button" aria-label="Close">×</button>
+      <div style="flex:1;min-width:0;">
+        <div style="font-size:13.5px;font-weight:900;">📲 ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
+        <div style="font-size:11.5px;opacity:0.93;font-weight:600;margin-top:2px;">ব্রাউজার ছাড়াই সরাসরি ওপেন করুন • কোড থাকবে সুরক্ষিত</div>
+      </div>
+      <button class="install-banner-cta bn" id="pwa-popup-install-btn" type="button">ইনস্টল</button>
+    `;
+    document.body.appendChild(pop);
+    document.getElementById("pwa-popup-close").addEventListener("click", (e) => {
+      e.stopPropagation();
+      playSfx("pop");
+      sessionStorage.setItem("shorif_install_dismissed", "1");
+      pop.classList.add("hidden");
+    });
+    document.getElementById("pwa-popup-install-btn").addEventListener("click", () => {
+      playSfx("pop");
+      triggerAppInstall();
+    });
+  }
+  pop.classList.remove("hidden");
+}
+
+// === EPISODE 3-MODE QUIZ PICKER MODAL ===
+function openEpisodeQuizPicker(ep) {
+  const existing = document.getElementById("ep-quiz-picker-modal");
+  if (existing) existing.remove();
+
+  const wrap = document.createElement("div");
+  wrap.id = "ep-quiz-picker-modal";
+  wrap.className = "ep-quiz-modal-backdrop";
+  wrap.innerHTML = `
+    <div class="ep-quiz-modal-sheet bn">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+        <div>
+          <div style="font-size:16px;font-weight:900;color:#0F172A;">🎮 EP ${String(ep.id).padStart(2,'0')} কুইজ গেম বাছুন</div>
+          <div style="font-size:12px;font-weight:700;color:#64748B;">${ep.en} • <span class="ar">${ep.ar}</span> (${ep.words.length} শব্দ)</div>
+        </div>
+        <button type="button" id="ep-quiz-modal-close" style="width:32px;height:32px;border-radius:50%;border:none;background:#F1F5F9;color:#334155;font-size:18px;font-weight:900;cursor:pointer;">×</button>
+      </div>
+      <div class="mode-grid" style="margin-bottom:4px;">
+        <button class="mode-card selected" data-ep-mode="listen_pic" type="button">
+          <div class="mode-ico">🎧</div>
+          <div>
+            <div class="mode-title bn">শুনে সঠিক ছবি বাছুন <span class="mode-badge">ছোট বাচ্চাদের জন্য</span></div>
+            <div class="mode-sub bn">আরবি অডিও শুনে ৪টি ছবির মধ্য থেকে সঠিক ছবিতে ট্যাপ করবে!</div>
+          </div>
+        </button>
+        <button class="mode-card" data-ep-mode="drag_shadow" type="button">
+          <div class="mode-ico">🧩</div>
+          <div>
+            <div class="mode-title bn">ছবি টেনে জলছাপে মিলাও <span class="mode-badge" style="background:#EA580C;">নতুন গেম</span></div>
+            <div class="mode-sub bn">রঙিন ছবি টেনে বামের জলছাপে (আরবি + ইংরেজিসহ) মিলাবে ও অডিও শুনবে!</div>
+          </div>
+        </button>
+        <button class="mode-card" data-ep-mode="classic" type="button">
+          <div class="mode-ico">📖</div>
+          <div>
+            <div class="mode-title bn">ছবি দেখে আরবি শব্দ বাছুন</div>
+            <div class="mode-sub bn">যারা আরবি পড়তে পারে তাদের জন্য — ছবি ও ইংরেজি দেখে আরবি শব্দ বাছবে।</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  `;
+  document.body.appendChild(wrap);
+
+  const close = () => wrap.remove();
+  document.getElementById("ep-quiz-modal-close").addEventListener("click", close);
+  wrap.addEventListener("click", (e) => { if (e.target === wrap) close(); });
+
+  wrap.querySelectorAll("[data-ep-mode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const chosenMode = btn.dataset.epMode;
+      playSfx("pop");
+      close();
+      startQuiz({
+        levelFilter: String(ep.level),
+        count: ep.words.length,
+        seconds: 10,
+        episodeId: ep.id,
+        mode: chosenMode
+      });
+    });
   });
 }
 
