@@ -1329,7 +1329,7 @@ const state = {
   stars: 0,
   quizHistory: [],
   // Lifetime Unlock State
-  unlocked: false,
+  unlocked: true,
   unlockCode: "",
   unlockTrx: "",
   unlockMethod: "",
@@ -1521,7 +1521,7 @@ if (!state.unlocked) {
 }
 
 function isEpisodeUnlocked(epId) {
-  return state.unlocked || Number(epId) === 1;
+  return true;
 }
 
 // Deterministic Checksum Unlock Code Generator (works across devices!)
@@ -1594,7 +1594,7 @@ const pwState = {
   reasonText: "",
 };
 
-function openPaywall(step = "pay", reasonText = "") {
+function openPaywall(step = "pay", reasonText = "") { return;
   pwState.step = step;
   pwState.reasonText = reasonText;
   const overlay = document.getElementById("paywall-overlay");
@@ -2079,14 +2079,14 @@ function renderHome(main) {
       </div>
     ` : `
       <div class="pro-active-banner bn">
-        <span>✅ লাইফটাইম প্রো আনলকড — ১,০০০ শব্দ ওপেন!</span>
-        <span style="font-size:11px;opacity:0.85;">${state.unlockCode || 'LIFETIME'}</span>
+        <span>🎉 ১০০% ফ্রি! ১,০০০ আরবি ও ইংরেজি শব্দ ওপেন!</span>
+        <span style="font-size:11px;opacity:0.9;">100% FREE</span>
       </div>
     `}
 
     <div class="section-title">
       <span>🌈 Choose a Level</span>
-      <button class="quick-play-btn" id="quick-ep1-btn">▶ Free EP 01</button>
+      <button class="quick-play-btn" id="quick-ep1-btn">▶ Play EP 01</button>
     </div>
     <div class="levels-grid">
       ${LEVELS.map(lv => {
@@ -3036,8 +3036,8 @@ function renderProgress(main) {
 
       <div class="bn" style="margin-top:14px;padding:12px 14px;border-radius:18px;background:${state.unlocked ? '#DCFCE7' : '#FEF3C7'};border:1.5px solid ${state.unlocked ? '#86EFAC' : '#FDE68A'};text-align:center;">
         ${state.unlocked ? `
-          <div style="font-size:13.5px;font-weight:800;color:#166534;">✅ লাইফটাইম এক্সেস অ্যাক্টিভ!</div>
-          ${state.unlockCode ? `
+          <div style="font-size:13.5px;font-weight:800;color:#166534;">🎉 ১০০% ফ্রি ভার্সন — সব ১,০০০ শব্দ ও ১২৫টি এপিসোড আনলকড!</div>
+          ${false && state.unlockCode ? `
             <div style="font-size:12px;font-weight:700;color:#047857;margin-top:3px;">আপনার কোড: <span style="font-family:monospace;font-weight:900;">${state.unlockCode}</span></div>
             <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
               <button class="secondary-btn bn" id="btn-copy-backup-link" style="padding:8px 12px;font-size:12px;border-color:#86EFAC;color:#166534;">🔗 ব্যাকআপ লিংক কপি</button>
@@ -3079,7 +3079,7 @@ function renderProgress(main) {
   if (progUnlock) progUnlock.addEventListener("click", () => { playSfx("pop"); openPaywall("pay"); });
   document.getElementById("btn-reset-prog").addEventListener("click", () => {
     state.learned = {}; state.stars = 0; state.quizHistory = [];
-    saveState(); showToast("Learning progress reset (Lifetime unlock kept safe!)."); render();
+    saveState(); showToast("Learning progress reset!"); render();
   });
   const starsInstBtn = document.getElementById("btn-stars-install");
   if (starsInstBtn) {

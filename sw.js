@@ -1,4 +1,4 @@
-const CACHE_NAME = 'shorif-arabic-1000-v2';
+const CACHE_NAME = 'shorif-arabic-1000-free-v3';
 const CORE_ASSETS = [
   '/',
   '/index.html',
