@@ -2078,10 +2078,7 @@ function renderHome(main) {
         <button class="unlock-banner-cta bn" type="button">আনলক (৳৯৯)</button>
       </div>
     ` : `
-      <div class="pro-active-banner bn">
-        <span>🎉 ১০০% ফ্রি! ১,০০০ আরবি ও ইংরেজি শব্দ ওপেন!</span>
-        <span style="font-size:11px;opacity:0.9;">100% FREE</span>
-      </div>
+
     `}
 
     <div class="section-title">
@@ -3034,22 +3031,7 @@ function renderProgress(main) {
         </div>
       `).join("")}
 
-      <div class="bn" style="margin-top:14px;padding:12px 14px;border-radius:18px;background:${state.unlocked ? '#DCFCE7' : '#FEF3C7'};border:1.5px solid ${state.unlocked ? '#86EFAC' : '#FDE68A'};text-align:center;">
-        ${state.unlocked ? `
-          <div style="font-size:13.5px;font-weight:800;color:#166534;">🎉 ১০০% ফ্রি ভার্সন — সব ১,০০০ শব্দ ও ১২৫টি এপিসোড আনলকড!</div>
-          ${false && state.unlockCode ? `
-            <div style="font-size:12px;font-weight:700;color:#047857;margin-top:3px;">আপনার কোড: <span style="font-family:monospace;font-weight:900;">${state.unlockCode}</span></div>
-            <div style="display:flex;gap:8px;justify-content:center;margin-top:10px;flex-wrap:wrap;">
-              <button class="secondary-btn bn" id="btn-copy-backup-link" style="padding:8px 12px;font-size:12px;border-color:#86EFAC;color:#166534;">🔗 ব্যাকআপ লিংক কপি</button>
-              <a class="secondary-btn bn" href="https://wa.me/?text=${encodeURIComponent('আমার @Shorif 1,000 Arabic Words অ্যাপের লাইফটাইম আনলক কোড: ' + state.unlockCode + '\nসরাসরি আনলক লিংক: https://arabic-1000-words.vercel.app/?code=' + state.unlockCode)}" target="_blank" rel="noopener" style="padding:8px 12px;font-size:12px;border-color:#86EFAC;color:#166534;text-decoration:none;">💬 WhatsApp-এ সেভ রাখুন</a>
-            </div>
-          ` : ''}
-        ` : `
-          <div style="font-size:13.5px;font-weight:800;color:#92400E;margin-bottom:6px;">🔒 ফ্রি প্রিভিউ মোড (EP 01)</div>
-          <button class="primary-btn bn" id="btn-prog-unlock" style="padding:10px 14px;font-size:13.5px;">🔓 <span style="text-decoration:line-through;opacity:0.75;">৳২৫০</span> মাত্র ৳৯৯-এ আনলক করুন</button>
-        `}
-      </div>
-
+      
       <button class="secondary-btn" id="btn-reset-prog" style="width:100%;margin-top:12px;color:#DC2626;border-color:#FECACA;">Reset Learning Progress</button>
 
       ${isStandaloneApp() ? `
@@ -3104,7 +3086,7 @@ function syncBottomInstallPopup() {
       <button class="pwa-popup-close" id="pwa-popup-close" type="button" aria-label="Close">×</button>
       <div style="flex:1;min-width:0;">
         <div style="font-size:13.5px;font-weight:900;">📲 ফোনে অ্যাপ হিসেবে ইনস্টল করুন</div>
-        <div style="font-size:11.5px;opacity:0.93;font-weight:600;margin-top:2px;">ব্রাউজার ছাড়াই সরাসরি ওপেন করুন • কোড থাকবে সুরক্ষিত</div>
+        <div style="font-size:11.5px;opacity:0.93;font-weight:600;margin-top:2px;">ব্রাউজার ছাড়াই সরাসরি ওপেন করুন</div>
       </div>
       <button class="install-banner-cta bn" id="pwa-popup-install-btn" type="button">ইনস্টল</button>
     `;
